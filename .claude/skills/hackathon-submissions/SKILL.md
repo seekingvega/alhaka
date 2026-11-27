@@ -1,11 +1,11 @@
 ---
 name: hackathon-submissions
-description: Categorize every submission of a lablab.ai hackathon from the teams' written summaries into the Quarto page pages/hackathon-submissions.qmd, organized by trading approach with a TOC, definitions and a one-line "notable idea" per project, using parallel subagents in two passes (propose categories, then assign). Use when the user asks to "categorize the hackathon submissions", "see what the other teams built", "learn from other teams' submissions", "pull the lablab submissions", or wants a hackathon post-mortem of the field.
+description: Categorize every submission of a lablab.build hackathon from the teams' written summaries into the Quarto page pages/hackathon-submissions.qmd, organized by trading approach with a TOC, definitions and a one-line "notable idea" per project, using parallel subagents in two passes (propose categories, then assign). Use when the user asks to "categorize the hackathon submissions", "see what the other teams built", "learn from other teams' submissions", "pull the lablab submissions", or wants a hackathon post-mortem of the field.
 ---
 
 # Hackathon submissions
 
-Turn the public lablab.ai submission summaries of one hackathon into a category map the team
+Turn the public lablab.build submission summaries of one hackathon into a category map the team
 can learn from. Data comes from lablab's JSON API through `submissions.py` (beside this file);
 categorization is done by parallel subagents reading batch files; the Quarto page is rendered
 deterministically. Test on the top 10 first, then run the full set on a separate go-ahead.
@@ -32,7 +32,7 @@ deterministically. Test on the top 10 first, then run the full set on a separate
 ## Step 1 — Fetch
 
 ```bash
-EVENT=alpaca-ai-trading-agents-hackathon      # the slug in the lablab.ai URL
+EVENT=alpaca-ai-trading-agents-hackathon      # the slug in the lablab.build URL
 SKILL=.claude/skills/hackathon-submissions
 SCRATCH=<scratchpad dir>/subs                  # batches, proposals, assignments live here
 uv run python $SKILL/submissions.py fetch --event $EVENT 2>&1 | tail -3
@@ -195,6 +195,13 @@ and the commit hash.
   the live page's "Load more" is client-side over a preloaded top 50. Paging newest-first and
   filtering on `event.slug` is the only complete route; the sitemap
   (`/server-sitemap/submission/N`) confirms the count.
+- The site moved from `lablab.ai` to `lablab.build` in late 2026. The old host does not
+  redirect: `lablab.ai/` 301s to `starfieldlabs.ai`, and every `/ai-hackathons/...` path
+  returns 410 Gone. The new host serves the same paths and the same `/api/v4` JSON schema, so
+  only the hostname changed. Check this before blaming the pipeline for empty results.
+- `live-stats` is live, not a snapshot: it reported 427 submissions on 2026-09-04 and 425 on
+  2026-11-27, so a re-`fetch` of a finished event returns fewer projects than the page holds.
+  That is teams deleting submissions, not a paging bug; `--allow-mismatch` is not the fix.
 - Descriptions are capped at 2,000 characters. Track tags are useless (all "Agent Builder /
   App Builder / Finance"). Winners are announced after the results page goes up; `position`
   is null until then.

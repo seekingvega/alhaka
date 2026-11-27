@@ -5,8 +5,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 `alhaka` (Alpaca Hackathon Knowledge Agent) studies the ~430 public submissions to the
-[Alpaca AI Trading Agents Hackathon](https://lablab.ai/ai-hackathons/alpaca-ai-trading-agents-hackathon)
-on lablab.ai and distills them into notes for building agentic trading prototypes. Our own
+[Alpaca AI Trading Agents Hackathon](https://lablab.build/ai-hackathons/alpaca-ai-trading-agents-hackathon)
+on lablab.build and distills them into notes for building agentic trading prototypes. Our own
 entry is PACA (`win-or-die/paca-position-aware-agentic-capital-allocator`), referenced as
 "ours" in the pages and scripts. `main` is research tooling, a generated research page, and a
 Quarto website. The repo is becoming a monorepo: PACA is to live on its own branch, and code

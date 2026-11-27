@@ -1,4 +1,4 @@
-"""Research helper for the hackathon-submissions skill: pull one lablab.ai
+"""Research helper for the hackathon-submissions skill: pull one lablab.build
 hackathon's submissions and render pages/hackathon-submissions.qmd (a Quarto
 page) from LLM-assigned categories.
 
@@ -32,13 +32,13 @@ from pathlib import Path
 
 DEFAULT_EVENT = "alpaca-ai-trading-agents-hackathon"
 DEFAULT_OURS = "win-or-die/paca-position-aware-agentic-capital-allocator"
-API = "https://lablab.ai/api/v4/submissions?"
-STATS = "https://lablab.ai/api/v4/{event}/live-stats"
+API = "https://lablab.build/api/v4/submissions?"
+STATS = "https://lablab.build/api/v4/{event}/live-stats"
 SKILL_PATH = ".claude/skills/hackathon-submissions"
 
 
 def event_url(event: str) -> str:
-    return f"https://lablab.ai/ai-hackathons/{event}"
+    return f"https://lablab.build/ai-hackathons/{event}"
 
 
 def cache_path(event: str) -> Path:
@@ -158,7 +158,7 @@ def reverse(args: argparse.Namespace) -> None:
     (out / "assign").mkdir(parents=True, exist_ok=True)
 
     fetched = re.search(r"^date: (\S+)$", doc, re.M).group(1)
-    event_name = re.search(r"\[([^\]]+)\]\(https://lablab\.ai/ai-hackathons/", doc).group(1)
+    event_name = re.search(r"\[([^\]]+)\]\(https://[\w.-]+/ai-hackathons/", doc).group(1)
     defs = dict(re.findall(
         r"^\| \[([^\]]+)\]\(#[^)]+\) \| (.+?) \| \[\d+\]\{\.count\} \|$", doc, re.M))
 
@@ -185,7 +185,8 @@ def reverse(args: argparse.Namespace) -> None:
                 notable = notable.removesuffix("]{.notable}").strip()
                 i += 1
             subs.append({"uid": uid, "slug": slug, "title": m["title"], "team": m["team"],
-                         "team_slug": team_slug, "likes": int(m["likes"]), "url": m["url"],
+                         "team_slug": team_slug, "likes": int(m["likes"]),
+                         "url": f"{event_url(args.event)}/{team_slug}/{slug}",  # as slim()
                          "tech": [], "shortDescription": summary, "description": ""})
             assigns.append({"uid": uid, "category_key": key, "notable": notable})
             i += 2
@@ -299,8 +300,8 @@ def render(cache, scope, cats, groups, order, assigned, winners, args) -> str:
         "",
         f"A category map of {sample} from the "
         f"[{event_name}]({event_url(args.event)}), built from each team's "
-        f"written summary on lablab.ai as fetched on {cache['fetched']}. Only the summaries "
-        "were read; presentations and repositories were not reviewed. Community "
+        f"written summary on lablab.build as fetched on {cache['fetched']}. Only the "
+        "summaries were read; presentations and repositories were not reviewed. Community "
         f"votes are shown for context. {won} Categories were proposed and assigned "
         "by an LLM from the summaries, so boundaries are approximate; see "
         "[Method](#method).",
@@ -420,7 +421,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--event", default=DEFAULT_EVENT,
-                        help="hackathon slug from the lablab.ai URL")
+                        help="hackathon slug from the lablab.build URL")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     f = sub.add_parser("fetch", parents=[common], help="download all submissions to logs/")

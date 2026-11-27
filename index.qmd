@@ -5,10 +5,10 @@ toc: false
 ---
 
 alhaka reads what other teams built for the
-[Alpaca AI Trading Agents Hackathon](https://lablab.ai/ai-hackathons/alpaca-ai-trading-agents-hackathon)
-on lablab.ai and distills it into notes for building agentic trading prototypes. The field is
+[Alpaca AI Trading Agents Hackathon](https://lablab.build/ai-hackathons/alpaca-ai-trading-agents-hackathon)
+on lablab.build and distills it into notes for building agentic trading prototypes. The field is
 427 public submissions. Our own entry is
-[PACA, the Position-aware Agentic Capital Allocator](https://lablab.ai/ai-hackathons/alpaca-ai-trading-agents-hackathon/win-or-die/paca-position-aware-agentic-capital-allocator);
+[PACA, the Position-aware Agentic Capital Allocator](https://lablab.build/ai-hackathons/alpaca-ai-trading-agents-hackathon/win-or-die/paca-position-aware-agentic-capital-allocator);
 everything else here is about learning from the other 426.
 
 The repository is a monorepo in the making. The main branch holds the research tooling, the
